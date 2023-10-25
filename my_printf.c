@@ -1,50 +1,144 @@
 /*
 ** EPITECH PROJECT, 2023
-** B-CPE-101-LYN-1-1-miniprintf-elias.pujol-hering
+** main.c
 ** File description:
-** mini_printf.c
+** the main function of the miniprintf
 */
+#include <assert.h>
 #include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
 
-void cond(char const *format, va_list args, int i, int *count)
+void my_putchar(char c)
 {
-    if (format[i + 1] == 'd' || format[i + 1] == 'i') {
-        *count += (my_put_nbr(va_arg(args, int)));
+    write(1, &c, 1);
+}
+
+int my_put_nbr(int nb)
+{
+    int n = nb;
+    int d = 1;
+    int count = 0;
+
+    if (nb < 0) {
+        my_putchar('-');
+        n = - nb;
+        count++;
+    }
+    while (d <= n)
+        d *= 10;
+    d = d / 10;
+    while (d) {
+        my_putchar((n / d) % 10 + '0');
+        d /= 10;
+        count++;
+    }
+    return count;
+}
+
+void my_puterror(int nb)
+{
+    int n = nb;
+    int d = 1;
+    int count = 0;
+
+    if (nb < 0) {
+        my_putchar('-');
+        n = - nb;
+        count++;
+    }
+    while (d <= n)
+        d *= 10;
+    d = d / 10;
+    while (d) {
+        my_putchar((n / d) % 10 + '0');
+        d /= 10;
+        count++;
+    }
+}
+
+int my_putstr(char const *str)
+{
+    int i = 0;
+
+    while (str[i] !=  '\0') {
+        my_putchar(str[i]);
         i++;
     }
-    if (format[i + 1] == 'c') {
-        my_putchar(va_arg(args, int));
-        *count++;
-        i++;
+    return (0);
+}
+
+int condition(const char *format, va_list parametresInfo, int count)
+{
+    switch (format[count])
+    {
+        case '+':
+            my_putstr("+");
+            count = count + 1;
+            condition(format, parametresInfo, count );
+            break;
+        case 'c':
+            my_putchar(va_arg(parametresInfo, int));
+            break;
+        case 's':
+            my_putstr(va_arg(parametresInfo, char *));
+            break;
+        case '%':
+            my_putchar('%');
+            break;
+        case 'i': 
+            my_put_nbr(va_arg(parametresInfo, int));
+            break;
+        case 'd':
+            my_put_nbr(va_arg(parametresInfo, int));
+            break;
+        default:
+            break;
     }
-    if (format[i + 1] == 's') {
-        *count += (my_putstr(va_arg(args, char *)));
-        i++;
-    }
-    if (format[i + 1] == '%') {
-        my_putchar('%');
-        *count++;
-        i++;
+}
+
+int atribute(const char *format, int count)
+{
+    switch (format[count])
+    {
+    case '+':
+        my_putchar('+');
+        condition(format, parametresInfo, count );
+        break;
+    case '-':
+        my_putchar('-');
+        break;
+    case ' ':
+        my_putchar(' ');
+        break;
+    default:
+        break;
     }
 }
 
 int mini_printf(const char *format, ...)
 {
-    int i = 0;
     int count = 0;
-    va_list args;
+    int writen_size = 0; 
 
-    va_start(args, format);
-    while (format[i] != '\0') {
-        if (format[i] != '%') {
-            my_putchar(format[i]);
-            count++;
+    va_list parametresInfo;
+    va_start (parametresInfo, format);
+    while (format[count] != '\0')
+    {
+        if (format[count] != '%') {
+            my_putchar(format[count]);
         } else {
-            cond(format, args, i, &count);
-            i++;
+            count = count + 1;
+            int i;
+            atribute(format, parametresInfo, count );
         }
-        i++;
+        count ++;
     }
-    va_end(args);
-    return count;
+}
+
+int main(void)
+{
+    int mdjlk = 450;
+    mini_printf("test %+d \n", mdjlk);
 }
