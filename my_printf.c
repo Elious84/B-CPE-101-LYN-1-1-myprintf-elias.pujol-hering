@@ -6,6 +6,11 @@
 */
 #include <stdarg.h>
 
+void cond_attribut(char const *format, va_list args, int i, int *count)
+{
+    
+}
+
 void cond(char const *format, va_list args, int i, int *count)
 {
     if (format[i + 1] == 'd' || format[i + 1] == 'i') {
