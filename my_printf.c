@@ -10,11 +10,6 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-void my_putchar(char c)
-{
-    write(1, &c, 1);
-}
-
 int my_put_nbr(int nb)
 {
     int n = nb;
@@ -73,11 +68,6 @@ int condition(const char *format, va_list parametresInfo, int count)
 {
     switch (format[count])
     {
-        case '+':
-            my_putstr("+");
-            count = count + 1;
-            condition(format, parametresInfo, count );
-            break;
         case 'c':
             my_putchar(va_arg(parametresInfo, int));
             break;
