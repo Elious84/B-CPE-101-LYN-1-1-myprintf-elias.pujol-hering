@@ -6,22 +6,6 @@
 */
 #include <stdarg.h>
 
-
-void my_putchar(char c)
-{
-    write(1, &c, 1);
-}
-
-int	my_putstr(char const *str)
-{
-    int a;
-
-    for (a = 0; str[a] != '\0' ; a++) {
-        write(1, &str[a], 1);
-    }
-    return (a);
-}
-
 void cond(char const *format, va_list args, int i, int *count)
 {
     if (format[i + 1] == 'd' || format[i + 1] == 'i') {

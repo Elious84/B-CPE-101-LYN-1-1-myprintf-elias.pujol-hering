@@ -1,0 +1,1 @@
+%[largeur][.précision][modificateur de longueur]conversion
