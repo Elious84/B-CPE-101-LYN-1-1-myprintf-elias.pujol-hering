@@ -5,8 +5,6 @@
 ** my_put_float.c
 */
 
-#include <my.h>
-
 void my_put_float(float value)
 {
     int int_val = (int)value;

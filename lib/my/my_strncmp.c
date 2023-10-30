@@ -5,7 +5,6 @@
 ** my_strncmp.c
 */
 
-#include "my.h"
 int my_strncmp(char const *s1, char const *s2, int n)
 {
     int len_s1 = my_strlen(s1);

@@ -1,134 +1,101 @@
 /*
 ** EPITECH PROJECT, 2023
-** main.c
+** B-CPE-101-LYN-1-1-miniprintf-elias.pujol-hering
 ** File description:
-** the main function of the miniprintf
+** mini_printf.c
 */
-#include <assert.h>
 #include <stdarg.h>
+#include "include/my.h"
 #include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
 
-int my_put_nbr(int nb)
+void largeur(char const *format, va_list args, int i, int *count)
 {
-    int n = nb;
-    int d = 1;
-    int count = 0;
-
-    if (nb < 0) {
-        my_putchar('-');
-        n = - nb;
-        count++;
-    }
-    while (d <= n)
-        d *= 10;
-    d = d / 10;
-    while (d) {
-        my_putchar((n / d) % 10 + '0');
-        d /= 10;
-        count++;
-    }
-    return count;
-}
-
-void my_puterror(int nb)
-{
-    int n = nb;
-    int d = 1;
-    int count = 0;
-
-    if (nb < 0) {
-        my_putchar('-');
-        n = - nb;
-        count++;
-    }
-    while (d <= n)
-        d *= 10;
-    d = d / 10;
-    while (d) {
-        my_putchar((n / d) % 10 + '0');
-        d /= 10;
-        count++;
-    }
-}
-
-int my_putstr(char const *str)
-{
-    int i = 0;
-
-    while (str[i] !=  '\0') {
-        my_putchar(str[i]);
+    int arg2;
+    if (format[i] == '.') {
         i++;
+        if (format[i] >= '1' && format[i] <= '9') {
+            arg2 = format[i] - 48;
+            i++;
+            cond(format, args, i, &count, arg2);
+        }
+    } else {
+        arg2 = 0;
+        cond(format, args, i, &count, arg2);
     }
-    return (0);
 }
 
-int condition(const char *format, va_list parametresInfo, int count)
+void cond(char const *format, va_list args, int i, int *count, int arg2)
 {
-    switch (format[count])
+    double arg1 = va_arg(args, double);
+    switch (format[i])
     {
         case 'c':
-            my_putchar(va_arg(parametresInfo, int));
+            my_putchar(va_arg(args, int));
+            i++;
             break;
         case 's':
-            my_putstr(va_arg(parametresInfo, char *));
+            my_putstr(va_arg(args, char *));
             break;
         case '%':
             my_putchar('%');
             break;
-        case 'i': 
-            my_put_nbr(va_arg(parametresInfo, int));
-            break;
+        case 'i':
         case 'd':
-            my_put_nbr(va_arg(parametresInfo, int));
+            my_put_nbr(va_arg(args, int));
             break;
-        default:
+        case 'f':
+        case 'F':
+            my_around(arg1, arg2);
+            break;
+        case 'x':
+            my_hexadecimalMIN(va_arg(args, int));
+            break;
+        case 'X':
+            my_hexadecimal(va_arg(args, int));
+            break;
+        case 'u':
+            my_put_nbr(va_arg(args, int));
+            break;
+        case 'o':
+            my_octal(va_arg(args, int));
+            break;
+        case 'E':
+            nombre_scientMAJ(arg1, arg2);
+            break;
+        case 'e':
+            nombre_scient(arg1, arg2);
+            break;
+        case 'g':
+            pourcent_g(arg1, arg2);
+            break;
+        case 'G':
+            pourcent_G(arg1, arg2);
             break;
     }
 }
 
-int atribute(const char *format, int count)
+int my_printf(const char *format, ...)
 {
-    switch (format[count])
-    {
-    case '+':
-        my_putchar('+');
-        condition(format, parametresInfo, count );
-        break;
-    case '-':
-        my_putchar('-');
-        break;
-    case ' ':
-        my_putchar(' ');
-        break;
-    default:
-        break;
-    }
-}
-
-int mini_printf(const char *format, ...)
-{
+    int i = 0;
     int count = 0;
-    int writen_size = 0; 
+    va_list args;
+    int arg2;
 
-    va_list parametresInfo;
-    va_start (parametresInfo, format);
-    while (format[count] != '\0')
-    {
-        if (format[count] != '%') {
-            my_putchar(format[count]);
+    va_start(args, format);
+    while (format[i] != '\0') {
+        if (format[i] != '%') {
+            my_putchar(format[i]);
         } else {
-            count = count + 1;
-            int i;
-            atribute(format, parametresInfo, count );
+            i++;
+            largeur(format, args, i, &count);
         }
-        count ++;
+        i++;
     }
+    va_end(args);
+    return count;
 }
 
 int main(void)
 {
-    int mdjlk = 450;
-    mini_printf("test %+d \n", mdjlk);
+    my_printf("salut %.3E\n", 26.4567);
 }

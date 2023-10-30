@@ -4,7 +4,6 @@
 ** File description:
 ** my_isneg.c
 */
-#include "my.h"
 
 int my_isneg(int nb)
 {

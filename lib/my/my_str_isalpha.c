@@ -4,7 +4,6 @@
 ** File description:
 ** my_str_isalpha.c
 */
-#include "my.h"
 
 int my_str_isalpha(void)
 {

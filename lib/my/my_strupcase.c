@@ -4,8 +4,6 @@
 ** File description:
 ** my_strupcase.c
 */
-#include "my.h"
-#include <stdio.h>
 
 char *my_strupcase(char *str)
 {

@@ -5,8 +5,6 @@
 ** my_sqrt.c
 */
 
-#include "my.h"
-
 int my_sqrt(int start, int nb)
 {
     if ((start * start) < nb)

@@ -5,8 +5,6 @@
 ** my_strdup.c
 */
 
-#include <my.h>
-
 char *my_strdup(char const *src)
 {
     char *cpy_src;

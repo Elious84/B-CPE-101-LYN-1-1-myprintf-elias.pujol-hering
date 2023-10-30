@@ -4,7 +4,6 @@
 ** File description:
 ** my_getnbr.c
 */
-#include "my.h"
 
 int my_getnbr(char const *str)
 {

@@ -4,24 +4,32 @@
 ** File description:
 ** my.h
 */
-#pragma once
-#include <unistd.h>
-#include <stdlib.h>
+#ifndef MY_H_
+    #define MY_H_
+
 
 int my_compute_power_rec(int nb, int power);
 int my_compute_square_root(int nb);
 int my_find_prime_sup(int nb);
 int my_getnbr(char const *str);
 int my_is_prime(int nb);
+int pourcent_g(double nb, int précison);
+int pourcent_G(double nb, int précison);
 int my_isneg(int nb);
+int my_around(double nb, int precise);
 int my_put_nbr(int nb);
+int my_hexadecimal(int decimal_Number);
+int my_hexadecimalMIN(int decimal_Number);
 void my_putchar(char c);
+int nombre_scientMAJ(double nb, int precise);
+int my_octal(int decimalnum);
 int my_putstr(char const *str);
 char *my_revstr(char *dest, char const *src);
 int my_showmem(void);
 int my_showstr(void);
 void my_sort_int_array(int *array, int size);
 int my_str_isalpha(void);
+int nombre_scient(double nb, int precise);
 int my_str_islower(char const *str);
 int my_str_isnum(void);
 int my_str_isprintable(void);
@@ -47,3 +55,5 @@ char *my_strdup(char const *src);
 void my_put_float(float value);
 char my_strlen_alpha(char *str);
 void comp_lang(int pointen, int pointfr, int pointgm, int pointsp);
+
+#endif /* !MY_H_ */

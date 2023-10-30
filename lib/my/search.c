@@ -5,8 +5,6 @@
 ** search.c
 */
 
-#include "my.h"
-
 int search(int i, int nb)
 {
     int big = my_is_prime(nb + i);

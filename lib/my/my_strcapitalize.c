@@ -5,8 +5,6 @@
 ** my_strcapitalize.c
 */
 
-#include "my.h"
-
 int upp(char c)
 {
     return (c >= 65 && c <= 90) ? 1 : 0;

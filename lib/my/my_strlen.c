@@ -4,7 +4,6 @@
 ** File description:
 ** my_strlen.c
 */
-#include "my.h"
 
 int my_strlen(char const *str)
 {

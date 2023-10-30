@@ -4,7 +4,6 @@
 ** File description:
 ** my_strncpy.c
 */
-#include "my.h"
 
 char *my_strncpy(char *dest, char const *src, int n)
 {

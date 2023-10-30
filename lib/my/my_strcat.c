@@ -5,8 +5,6 @@
 ** my_strcat.c
 */
 
-#include "my.h"
-
 char *my_strcat(char *dest, char const *src)
 {
     int len_dest = my_strlen(dest);

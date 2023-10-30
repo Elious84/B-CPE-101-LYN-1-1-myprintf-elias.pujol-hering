@@ -5,8 +5,6 @@
 ** my_str_to_word_array.c
 */
 
-#include "my.h"
-
 int is_charac(char c, int status)
 {
     if (status == 1 && c >= 33 && c <= 126)

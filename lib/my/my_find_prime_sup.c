@@ -4,7 +4,6 @@
 ** File description:
 ** my_find_prime_sup.c
 */
-#include "my.h"
 
 int search(int i, int nb)
 {

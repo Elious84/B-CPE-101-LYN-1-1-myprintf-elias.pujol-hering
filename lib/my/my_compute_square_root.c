@@ -4,7 +4,6 @@
 ** File description:
 ** my_compute_square_root.c
 */
-#include "my.h"
 
 int my_sqrt(int start, int nb)
 {

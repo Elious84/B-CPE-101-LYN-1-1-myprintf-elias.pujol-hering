@@ -4,7 +4,6 @@
 ** File description:
 ** my_strlowcase.c
 */
-#include "my.h"
 
 char *my_strlowcase(char *str)
 {

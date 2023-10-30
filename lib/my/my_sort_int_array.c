@@ -4,7 +4,6 @@
 ** File description:
 ** my_sort_int_array.c
 */
-#include "my.h"
 
 int is_smaller(int this, int *array, int size)
 {

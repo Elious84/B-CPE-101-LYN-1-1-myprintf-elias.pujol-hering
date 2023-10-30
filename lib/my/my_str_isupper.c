@@ -4,7 +4,6 @@
 ** File description:
 ** my_str_isupper.c
 */
-#include "my.h"
 
 int my_str_isupper(void)
 {

@@ -4,7 +4,6 @@
 ** File description:
 ** my_strcmp.c
 */
-#include "my.h"
 
 int my_strcmp(char const *s1, char const *s2)
 {

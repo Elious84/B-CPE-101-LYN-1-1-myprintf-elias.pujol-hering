@@ -1,10 +1,9 @@
 /*
 ** EPITECH PROJECT, 2023
-** B-CPE-100-LYN-1-1-cpoolday07-marin.lagie
+** B-CPE-101-LYN-1-1-miniprintf-elias.pujol-hering
 ** File description:
 ** my_putchar.c
 */
-#include "my.h"
 
 void my_putchar(char c)
 {

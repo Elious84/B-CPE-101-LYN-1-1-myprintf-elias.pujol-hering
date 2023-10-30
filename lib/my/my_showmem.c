@@ -4,7 +4,6 @@
 ** File description:
 ** my_showmem.c
 */
-#include "my.h"
 
 int my_showmem(void)
 {

@@ -4,7 +4,6 @@
 ** File description:
 ** my_revstr.c
 */
-#include "my.h"
 
 char *my_revstr(char *dest, char const *src)
 {

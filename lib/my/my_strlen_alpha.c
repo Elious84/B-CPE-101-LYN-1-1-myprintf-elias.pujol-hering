@@ -5,7 +5,6 @@
 ** my_alphalen.c
 */
 
-#include "my.h"
 
 char my_strlen_alpha(char *str)
 {
