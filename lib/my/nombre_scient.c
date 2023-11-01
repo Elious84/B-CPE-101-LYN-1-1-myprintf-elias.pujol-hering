@@ -4,48 +4,24 @@
 ** File description:
 ** nombre_scient.c
 */
+
 int nombre_scient(double nb, int precise)
 {
     double nb_d = nb;
     int count = 0;
-    while (nb_d > 10 || nb_d < -10) {
-        nb_d = nb_d / 10;
-        count++;
+    int size = 0;
+
+    if (nb_d < 1) {
+        while (nb_d < 1 ) {
+            nb_d = nb_d * 10;
+            count++;
     }
-    my_around2(nb_d, precise, count);
-}
-
-int my_around2(double nb, int precise, int count)
-{
-    int nb_int1 = nb;
-    int nb_int2;
-    double nb_double;
-    double partie_entiere;
-
-    nb = nb - nb_int1;
-    if (precise == 0) {
-        precise = 6;
-        for (int i = 0; i <= precise - 1; i++) {
-            nb = nb * 10;
-        }
+        my_aroundneg2(nb_d, precise, count, size);
     } else {
-        for (int i = 0; i <= precise - 1; i++) {
-            nb = nb * 10;
+        while (nb_d > 10 || nb_d < -10) {
+            nb_d = nb_d / 10;
+            count++;
         }
+        my_around2(nb_d, precise, count, size);
     }
-    nb_double = nb;
-    partie_entiere = (nb >= 0.0) ? (int)(nb + 0.5) : (int)(nb - 0.5);
-    nb_int2 = partie_entiere;
-    if (nb_int2 < 0) {
-        nb_int2 = nb_int2 * (-1);
-    }
-    my_put_nbr(nb_int1);
-    my_putchar('.');
-    my_put_nbr(nb_int2);
-    my_putchar('e');
-    my_putchar('+');
-    if (count < 10) {
-        my_putchar('0');
-    }
-    my_put_nbr(count);
 }

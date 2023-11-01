@@ -4,11 +4,14 @@
 ** File description:
 ** my_putstr.c
 */
-
+#include <stdio.h>
 int my_putstr(char const *str)
 {
+    int size;
+
     for (int i = 0; str[i] != '\0'; i++) {
         my_putchar(str[i]);
     }
-    return (0);
+    size = my_strlen(str);
+    return (size);
 }

@@ -10,18 +10,20 @@ int my_octal(int decimalnum)
 {
     long remainder;
     int octalnum = 0;
-    char * octalNumber = malloc(sizeof(octalNumber));
+    int size = 0;
+    char *octalNumber = malloc(sizeof(octalNumber));
     int i = 1, j;
     int quotient = 0;
-    quotient = decimalnum;
 
-    while (quotient != 0)
-    {
+    quotient = decimalnum;
+    while (quotient != 0) {
         octalNumber[i++] = quotient % 8;
         quotient = quotient / 8;
+        size++;
     }
-
-    for (j = i - 1; j > 0; j--)
-        octalnum = octalnum*10 + octalNumber[j];
+    for (j = i - 1; j > 0; j--) {
+        octalnum = octalnum * 10 + octalNumber[j];
+    }
     my_put_nbr(octalnum);
+    return (size);
 }
