@@ -7,7 +7,7 @@
 #include <stdarg.h>
 #include <stdio.h>
 
-int precision(char const *format, va_list args, int i, int *count)
+int precision(char const *format, va_list args, int i)
 {
     int arg2;
 
@@ -68,6 +68,9 @@ void cond3(char const *format, va_list args, int i)
         case 'o':
             my_octal(va_arg(args, int));
             break;
+        case 'p':
+            my_put_p(va_arg(args, int));
+            break;
     }
 }
 
@@ -104,7 +107,7 @@ int my_printf(const char *format, ...)
             my_putchar(format[i]);
         } else {
             i++;
-            i = precision(format, args, i, &count);
+            i = precision(format, args, i);
         }
         i++;
     }

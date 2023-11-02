@@ -19,6 +19,7 @@ SRC	= lib/my/my_printf.c \
 	lib/my/my_around.c \
 	lib/my/my_around2.c \
 	lib/my/my_aroundneg.c \
+	lib/my/my_put_p.c \
 	lib/my/my_put_count.c \
 	lib/my/my_put_count2.c \
 	lib/my/my_put_count3.c \

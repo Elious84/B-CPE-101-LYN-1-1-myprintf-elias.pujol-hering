@@ -19,6 +19,7 @@ int my_aroundneg2(double nb, int precise, int count, int size);
 int my_around2(double nb, int precise, int count, int size);
 int my_aroundneg(double nb, int precise, int count, int size);
 int my_put_g_maj(double nb, int précison);
+int my_put_p(int *nb_int);
 int my_isneg(int nb);
 int my_put_count3(int *nb, int *nb_int2, double *nb_double,
     double *partie_entiere);
