@@ -1,39 +1,56 @@
 ##
 ## EPITECH PROJECT, 2023
-## PRINTF
+## B-CPE-100-LYN-1-1-cpoolday10-marin.lagie
 ## File description:
 ## Makefile
 ##
 
-INCLUDE_DIR	=	include
-SRC_DIR		=	src
-TARGET		=	my_printf
-LIB_DIR		=	lib/my
-CC			= 	gcc
-C_VERSION	= 	-std=c99
-CFLAGS 		= 	-I${INCLUDE_DIR}
-OBJS		=	${SRCS:.c=.o}
+SRC	= lib/my/my_printf.c \
+	lib/my/my_printf.c \
+	lib/my/my_around_cond.c \
+	lib/my/my_around_g.c \
+	lib/my/my_around_gmaj.c \
+	lib/my/my_around_neg_g.c \
+	lib/my/my_around_neg_gmaj.c \
+	lib/my/my_around_pourcent.c \
+	lib/my/my_aroundneg2.c \
+	lib/my/my_hexadecimal.c \
+	lib/my/my_octal.c \
+	lib/my/my_around.c \
+	lib/my/my_around2.c \
+	lib/my/my_aroundneg.c \
+	lib/my/my_put_count.c \
+	lib/my/my_put_count2.c \
+	lib/my/my_put_count3.c \
+	lib/my/my_put_count4.c \
+	lib/my/my_put_count5.c \
+	lib/my/my_put_count6.c \
+	lib/my/my_put_countmaj.c \
+	lib/my/my_put_g_maj.c \
+	lib/my/my_put_hexadecimal.c \
+	lib/my/my_put_nbr.c \
+	lib/my/my_put_pourcent_g.c \
+	lib/my/my_putchar.c \
+	lib/my/my_putstr.c \
+	lib/my/my_strlen.c \
+	lib/my/nombre_scient_g.c \
+	lib/my/nombre_scient_gmaj.c \
+	lib/my/nombre_scient.c \
+	lib/my/nombre_scient2.c
 
-HSRC		=	include/my_printf.h	\
-				include/my.h
 
-SRCS 		= 	src/my_printf.c
+INC_DIR = ./include
+CFLAGS = -Wall -I${INC_DIR}
+OBJ = ${SRC:.c=.o}
+NAME = libmy.a
 
-all: ${TARGET}
+all: $(NAME)
 
-${TARGET}: ${OBJS}
-	${CC} ${CFLAGS} ${C_VERSION} -o ${TARGET} ${OBJS} -L${LIB_DIR} -lmy
-
-re: fclean all
-
-exec: re
-	clear
-	./${TARGET}
+$(NAME): $(OBJ)
+	ar rc $(NAME) $(OBJ)
 
 clean:
-	rm -rf ${OBJS}
-
+	rm -f ${OBJ}
 fclean: clean
-	rm -rf ${TARGET}
-
-.PHONY: all clean fclean re
+	rm -f ${NAME}
+re: fclean all

@@ -40,6 +40,7 @@ int my_put_count5(int *precise, int *puissance2);
 int my_around_g(double nb, int precise, int count, int size);
 int my_around_neg_g(double nb, int precise, int count, int size);
 int my_around_pourcent(double nb, int precise);
+int my_printf(const char *format, ...);
 int nombre_scient_g(double nb, int precise);
 int my_putstr(char const *str);
 char *my_revstr(char *dest, char const *src);
