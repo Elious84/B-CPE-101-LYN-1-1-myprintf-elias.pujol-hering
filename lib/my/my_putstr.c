@@ -4,7 +4,6 @@
 ** File description:
 ** my_putstr.c
 */
-#include <stdio.h>
 int my_putstr(char const *str)
 {
     int size;

@@ -4,7 +4,6 @@
 ** File description:
 ** nombre_scient.c
 */
-#include <stdio.h>
 int nombre_scient2(double nb, int precise)
 {
     double nb_d = nb;
