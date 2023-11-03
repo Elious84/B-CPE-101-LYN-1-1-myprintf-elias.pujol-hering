@@ -4,8 +4,8 @@
 ** File description:
 ** my_put_count5.c
 */
-
-int my_put_count5(int *precise, int *puissance2)
+#include "../../include/my.h"
+void my_put_count5(int *precise, int *puissance2)
 {
     for (int i = 0; i <= *precise - 2; i++)
         *puissance2 = *puissance2 * 10;

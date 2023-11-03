@@ -4,14 +4,12 @@
 ** File description:
 ** nombre_scient.c
 */
-int my_put_g_maj(double nb, int précison)
+#include "../../include/my.h"
+void my_put_g_maj(double nb, int précison)
 {
-    int size;
-
     if (nb > 1000000) {
-        size = nombre_scient_gmaj(nb, précison);
+        nombre_scient_gmaj(nb, précison);
     } else {
-        size = my_around_pourcent(nb, précison);
+        my_around_pourcent(nb, précison);
     }
-    return size;
 }

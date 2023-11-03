@@ -4,12 +4,11 @@
 ** File description:
 ** my_put_count4.c
 */
-
-int my_put_count4(int *size1, int *nb_int1, int *puissance, int *size)
+#include "../../include/my.h"
+void my_put_count4(int *size1, int *nb_int1, int *puissance, int *size)
 {
     *size1 = *nb_int1;
     while (*size1 > *puissance) {
         *puissance = *puissance * 10;
-        *size++;
     }
 }

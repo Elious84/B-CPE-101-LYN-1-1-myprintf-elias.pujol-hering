@@ -4,7 +4,8 @@
 ** File description:
 ** my_around2.c
 */
-int my_around_g_cond3(double **nb, int **precise, int **zero)
+#include "../../include/my.h"
+void my_around_g_cond3(double **nb, int **precise, int **zero)
 {
     for (int i = 0; i <= **precise - 1; i++) {
         **nb = **nb * 10;
@@ -14,11 +15,10 @@ int my_around_g_cond3(double **nb, int **precise, int **zero)
     }
 }
 
-int my_around_g_cond4(double **nb, int **precise, int **size, int **zero)
+void my_around_g_cond4(double **nb, int **precise, int **size, int **zero)
 {
     for (int i = 0; i <= **precise - 1; i++) {
         **nb = **nb * 10;
-        **size++;
         if (**nb < 1) {
             **zero = **zero + 1;
         }
@@ -42,7 +42,7 @@ int my_around_g_cond2(int *size, int *count, int *nb_int2)
     return *size;
 }
 
-int my_around_g_cond(double *nb, int *precise, int *size, int *zero)
+void my_around_g_cond(double *nb, int *precise, int *size, int *zero)
 {
     if (*precise == 0) {
         *precise = 6;
@@ -53,17 +53,15 @@ int my_around_g_cond(double *nb, int *precise, int *size, int *zero)
     }
 }
 
-int my_around_g(double nb, int precise, int count, int size)
+void my_around_g(double nb, int precise, int count, int size)
 {
     int nb_int1 = nb;
     int nb_int2;
     int zero = 0;
-    double nb_double;
     double partie_entiere;
 
     nb = nb - nb_int1;
     my_around_g_cond(&nb, &precise, &size, &zero);
-    nb_double = nb;
     partie_entiere = (nb >= 0.0) ? (int)(nb + 0.5) : (int)(nb - 0.5);
     nb_int2 = partie_entiere;
     if (nb_int2 < 0) {

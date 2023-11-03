@@ -4,8 +4,8 @@
 ** File description:
 ** my_put_count2.c
 */
-
-int my_put_count2(int *zero, int *precise)
+#include "../../include/my.h"
+void my_put_count2(int *zero, int *precise)
 {
     if (*zero < *precise) {
         my_putchar('.');

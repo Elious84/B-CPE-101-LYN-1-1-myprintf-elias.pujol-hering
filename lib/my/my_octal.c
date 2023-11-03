@@ -5,10 +5,9 @@
 ** my_octal.c
 */
 #include <stdlib.h>
-
+#include "../../include/my.h"
 int my_octal(int decimalnum)
 {
-    long remainder;
     int octalnum = 0;
     int size = 0;
     char *octalNumber = malloc(sizeof(octalNumber));

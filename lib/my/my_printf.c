@@ -6,28 +6,7 @@
 */
 #include <stdarg.h>
 #include <stdio.h>
-
-int precision(char const *format, va_list args, int i)
-{
-    int arg2;
-
-    if (format[i] == '.') {
-        i++;
-        if (format[i] >= '1' && format[i] <= '9') {
-            arg2 = format[i] - 48;
-            i++;
-            cond(format, args, i);
-            cond2(format, args, i, arg2);
-            cond3(format, args, i);
-        }
-    } else {
-        arg2 = 0;
-        cond(format, args, i);
-        cond2(format, args, i, arg2);
-        cond3(format, args, i);
-    }
-    return i;
-}
+#include "../../include/my.h"
 
 void cond2(char const *format, va_list args, int i, int arg2)
 {
@@ -69,7 +48,7 @@ void cond3(char const *format, va_list args, int i)
             my_octal(va_arg(args, int));
             break;
         case 'p':
-            my_put_p(va_arg(args, int));
+            my_put_p(va_arg(args, int *));
             break;
     }
 }
@@ -94,12 +73,33 @@ void cond(char const *format, va_list args, int i)
     }
 }
 
+int precision(char const *format, va_list args, int i)
+{
+    int arg2;
+
+    if (format[i] == '.') {
+        i++;
+        if (format[i] >= '1' && format[i] <= '9') {
+            arg2 = format[i] - 48;
+            i++;
+            cond(format, args, i);
+            cond2(format, args, i, arg2);
+            cond3(format, args, i);
+        }
+    } else {
+        arg2 = 0;
+        cond(format, args, i);
+        cond2(format, args, i, arg2);
+        cond3(format, args, i);
+    }
+    return i;
+}
+
 int my_printf(const char *format, ...)
 {
     int i = 0;
     int count = 0;
     va_list args;
-    int arg2;
 
     va_start(args, format);
     while (format[i] != '\0') {

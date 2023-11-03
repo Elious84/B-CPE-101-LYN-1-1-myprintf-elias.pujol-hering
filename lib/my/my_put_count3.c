@@ -4,8 +4,8 @@
 ** File description:
 ** my_put_count3.c
 */
-
-int my_put_count3(int *nb, int *nb_int2, double *nb_double,
+#include "../../include/my.h"
+void my_put_count3(double *nb, int *nb_int2, double *nb_double,
     double *partie_entiere)
 {
     *nb_double = *nb;

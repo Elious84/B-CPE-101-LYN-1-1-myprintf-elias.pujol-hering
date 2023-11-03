@@ -4,19 +4,18 @@
 ** File description:
 ** my_around.c
 */
-
-int my_aroundcond4(double **nb, int **precise, int **zero, int **size)
+#include "../../include/my.h"
+void my_aroundcond4(double **nb, int **precise, int **zero, int **size)
 {
     for (int i = 0; i <= **precise - 1; i++) {
         **nb = **nb * 10;
-        **size++;
         if (**nb < 1) {
             **zero = **zero + 1;
         }
     }
 }
 
-int my_aroundcond3(double **nb, int **precise, int **zero)
+void my_aroundcond3(double **nb, int **precise, int **zero)
 {
     for (int i = 0; i <= **precise - 1; i++) {
         **nb = **nb * 10;
@@ -45,7 +44,7 @@ int final(int *nb_int2, int *size, int *nb_int1, int *zero)
     return (*size);
 }
 
-int my_aroundcond2(int *precise, int *size, int *zero, double *nb)
+void my_aroundcond2(int *precise, int *size, int *zero, double *nb)
 {
     if (*precise == 0) {
         *precise = 6;
@@ -56,14 +55,13 @@ int my_aroundcond2(int *precise, int *size, int *zero, double *nb)
     }
 }
 
-int my_around(double nb, int precise)
+void my_around(double nb, int precise)
 {
     int size = 1;
     int nb_int1 = nb;
     int nb_int2;
     int size1;
     int zero = 0;
-    double nb_double;
     int puissance = 10;
     double partie_entiere;
 
@@ -74,7 +72,6 @@ int my_around(double nb, int precise)
     }
     nb = nb - nb_int1;
     my_aroundcond2(&precise, &size, &zero, &nb);
-    nb_double = nb;
     partie_entiere = (nb >= 0.0) ? (int)(nb + 0.5) : (int)(nb - 0.5);
     nb_int2 = partie_entiere;
     final(&nb_int2, &size, &nb_int1, &zero);

@@ -4,7 +4,8 @@
 ** File description:
 ** nombre_scient_g.c
 */
-int nombre_scient_gmaj(double nb, int precise)
+#include "../../include/my.h"
+void nombre_scient_gmaj(double nb, int precise)
 {
     double nb_d = nb;
     int count = 0;

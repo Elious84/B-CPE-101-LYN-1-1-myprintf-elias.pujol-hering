@@ -4,8 +4,8 @@
 ** File description:
 ** my_put_count5.c
 */
-
-int my_put_count6(int *nb_int1)
+#include "../../include/my.h"
+void my_put_count6(int *nb_int1)
 {
     if (*nb_int1 == 0)
         my_putchar('0');

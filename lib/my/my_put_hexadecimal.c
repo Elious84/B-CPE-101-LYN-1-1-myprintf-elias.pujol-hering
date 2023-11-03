@@ -5,12 +5,11 @@
 ** my_hexadecimalMIN.c
 */
 #include <stdlib.h>
-
+#include "../../include/my.h"
 int my_put_hexadecimal(int decimal_Number)
 {
     int i = 1, j, temp;
     char *hexa_Number = malloc(sizeof(hexa_Number));
-    char str;
     int size;
 
     while (decimal_Number != 0) {

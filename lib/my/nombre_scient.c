@@ -4,8 +4,8 @@
 ** File description:
 ** nombre_scient.c
 */
-
-int nombre_scient(double nb, int precise)
+#include "../../include/my.h"
+void nombre_scient(double nb, int precise)
 {
     double nb_d = nb;
     int count = 0;

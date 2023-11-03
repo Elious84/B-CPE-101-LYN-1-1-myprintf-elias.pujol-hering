@@ -4,8 +4,8 @@
 ** File description:
 ** my_around.c
 */
-
-int my_around_pourcent_cond4(double **nb, int **precise,
+#include "../../include/my.h"
+void my_around_pourcent_cond4(double **nb, int **precise,
     int **zero, int **size)
 {
     int size1 = **size;
@@ -21,7 +21,7 @@ int my_around_pourcent_cond4(double **nb, int **precise,
     **size = **size + size1;
 }
 
-int my_around_pourcent_cond3(double **nb, int **precise,
+void my_around_pourcent_cond3(double **nb, int **precise,
     int **zero, int **size)
 {
     int size1 = 1 + **size;
@@ -58,7 +58,7 @@ int final_pourcent(int *nb_int2, int *size, int *zero)
     return (*size);
 }
 
-int my_around_pourcent_cond2(int *precise, int *size, int *zero, double *nb)
+void my_around_pourcent_cond2(int *precise, int *size, int *zero, double *nb)
 {
     if (*precise == 0) {
         *precise = 6;
@@ -68,7 +68,7 @@ int my_around_pourcent_cond2(int *precise, int *size, int *zero, double *nb)
     }
 }
 
-int my_around_pourcent(double nb, int precise)
+void my_around_pourcent(double nb, int precise)
 {
     int size = 1;
     int nb_int1 = nb;
