@@ -32,8 +32,10 @@ void cond2(char const *format, va_list args, int i, int arg2)
     }
 }
 
-void cond3(char const *format, va_list args, int i)
+void cond3(char const *format, va_list args, int i, int arg2)
 {
+    double arg3 = va_arg(args, int);
+
     switch (format[i]) {
         case 'x':
             my_put_hexadecimal(va_arg(args, int));
@@ -42,7 +44,7 @@ void cond3(char const *format, va_list args, int i)
             my_hexadecimal(va_arg(args, int));
             break;
         case 'u':
-            my_put_nbr(va_arg(args, int));
+            my_put_nbr_size(arg3, arg2);
             break;
         case 'o':
             my_octal(va_arg(args, int));
@@ -53,8 +55,10 @@ void cond3(char const *format, va_list args, int i)
     }
 }
 
-void cond(char const *format, va_list args, int i)
+void cond(char const *format, va_list args, int i, int arg2)
 {
+    double arg4 = va_arg(args, int);
+
     switch (format[i]) {
         case 'c':
             my_putchar(va_arg(args, int));
@@ -68,7 +72,7 @@ void cond(char const *format, va_list args, int i)
             break;
         case 'i':
         case 'd':
-            my_put_nbr(va_arg(args, int));
+            my_put_nbr_size(arg4, arg2);
             break;
     }
 }
@@ -82,15 +86,15 @@ int precision(char const *format, va_list args, int i)
         if (format[i] >= '1' && format[i] <= '9') {
             arg2 = format[i] - 48;
             i++;
-            cond(format, args, i);
+            cond(format, args, i, arg2);
             cond2(format, args, i, arg2);
-            cond3(format, args, i);
+            cond3(format, args, i, arg2);
         }
     } else {
         arg2 = 0;
-        cond(format, args, i);
+        cond(format, args, i, arg2);
         cond2(format, args, i, arg2);
-        cond3(format, args, i);
+        cond3(format, args, i, arg2);
     }
     return i;
 }

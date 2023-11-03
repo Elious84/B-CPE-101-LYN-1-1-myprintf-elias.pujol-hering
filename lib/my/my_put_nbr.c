@@ -5,7 +5,7 @@
 ** my_put_nbr.c
 */
 #include "../../include/my.h"
-int my_put_nbr(int nb)
+void my_put_nbr(int nb)
 {
   int nb_1;
 

@@ -24,7 +24,8 @@ int my_isneg(int nb);
 void my_put_count3(double *nb, int *nb_int2, double *nb_double,
     double *partie_entiere);
 void my_around(double nb, int precise);
-int my_put_nbr(int nb);
+void my_put_nbr(int nb);
+void my_put_nbr_size(int nb, int precise);
 void my_put_countmaj(int **size, int **count);
 int my_hexadecimal(int decimal_Number);
 int my_put_hexadecimal(int decimal_Number);
