@@ -7,22 +7,24 @@
 #include "../../include/my.h"
 int my_put_nbr(int nb)
 {
-    int n = nb;
-    int d = 1;
-    int count = 0;
+  int nb_1;
 
-    if (nb < 0) {
-        my_putchar('-');
-        n = - nb;
-        count++;
+  nb_1 = 1;
+  if (nb == -2147483648)
+    my_putstr("-2147483648");
+  else
+    {
+      if (nb < 0)
+	{
+	  my_putchar('-');
+	  nb = nb * (-1);
+	}
+      while ((nb / nb_1) >= 10)
+	nb_1 = nb_1 * 10;
+      while (nb_1 > 0)
+	{
+	  my_putchar((nb / nb_1) % 10 + '0');
+	  nb_1 /= 10;
+	}
     }
-    while (d <= n)
-        d *= 10;
-    d = d / 10;
-    while (d) {
-        my_putchar((n / d) % 10 + '0');
-        d /= 10;
-        count++;
-    }
-    return count;
 }
